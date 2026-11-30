@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAMILY 100 – PENALARAN UMUM</title>
+  <style>
+    :root {
+      --bg-primary: #090d24;
+      --bg-secondary: #121942;
+      --panel-bg: rgba(18, 27, 68, 0.88);
+      --gold: #ffcc00;
+      --gold-dark: #d99b00;
+      --gold-glow: rgba(255, 204, 0, 0.55);
+      --blue-card: #16328a;
+      --blue-card-light: #244ec9;
+      --cyan: #00e5ff;
+      --green: #00e676;
+      --red: #ff2a4b;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 15%, #1d2b75 0%, #0a0f2c 55%, #040614 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: linear-gradient(180deg, rgba(11, 16, 46, 0.96) 0%, rgba(18, 27, 74, 0.92) 100%);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe666, #e69500);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px var(--gold-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .title-block h1 {
+      font-size: clamp(1.3rem, 2.5vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #ffffff 10%, #ffd54f 60%, #ff9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 3px 12px rgba(255, 193, 7, 0.25);
+    }
+
+    .title-block p {
+      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .question-badge {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+      white-space: nowrap;
+    }
+
+    .subject-pill {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* ================= MAIN STAGE ================= */
+    .stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr 270px;
+      gap: 22px;
+      padding: 20px 26px;
+      align-items: stretch;
+      max-width: 1580px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ================= TEAM PANELS ================= */
+    .team-panel {
+      background: var(--panel-bg);
+      border: 3px solid rgba(148, 163, 184, 0.28);
+      border-radius: 22px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .team-panel.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(35, 52, 128, 0.96) 0%, rgba(16, 25, 68, 0.96) 100%);
+      box-shadow: 0 0 32px var(--gold-glow), inset 0 0 22px rgba(255, 204, 0, 0.18);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .turn-indicator {
+      background: var(--gold);
+      color: #090d24;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: all 0.3s ease;
+    }
+
+    .team-panel.active .turn-indicator {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .team-name-input {
+      background: transparent;
+      border: 2px dashed transparent;
+      color: #ffffff;
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-align: center;
+      width: 100%;
+      padding: 6px;
+      border-radius: 10px;
+      transition: border-color 0.2s, background 0.2s;
+      margin-top: 8px;
+    }
+
+    .team-name-input:hover,
+    .team-name-input:focus {
+      border-color: var(--cyan);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .score-box {
+      width: 100%;
+      background: #060a1f;
+      border: 3px solid #2b449c;
+      border-radius: 18px;
+      padding: 20px 10px;
+      text-align: center;
+      margin: 16px 0;
+      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .team-panel.active .score-box {
+      border-color: var(--gold);
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .score-value {
+      font-size: 4.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(255, 204, 0, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .strikes-wrapper {
+      width: 100%;
+      text-align: center;
+    }
+
+    .strikes-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .strikes-box {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .strike-slot {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(6, 10, 31, 0.85);
+      border: 2px solid rgba(255, 42, 75, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(255, 42, 75, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .strike-slot.filled {
+      background: rgba(255, 42, 75, 0.2);
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: 0 0 18px rgba(255, 42, 75, 0.55);
+      animation: strikePop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes strikePop {
+      0% { transform: scale(0.4) rotate(-15deg); }
+      70% { transform: scale(1.2) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .turn-exhausted-badge {
+      margin-top: 12px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      display: none;
+      animation: pulseWarning 1s infinite alternate;
+    }
+
+    .turn-exhausted-badge.show {
+      display: block;
+    }
+
+    @keyframes pulseWarning {
+      from { opacity: 0.8; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Floating +Points Animation */
+    .floating-points {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--green);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 230, 118, 0.75);
+      pointer-events: none;
+      z-index: 30;
+      animation: floatUpPoints 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes floatUpPoints {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1.15); }
+      80% { opacity: 1; transform: translate(-50%, -55px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -85px) scale(0.95); }
+    }
+
+    /* ================= CENTER QUIZ BOARD ================= */
+    .board-center {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #142466 0%, #0d1642 100%);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 28px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(255, 204, 0, 0.12);
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-text {
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .survey-board {
+      background: #070c26;
+      border: 4px solid #2c49a8;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(0, 0, 0, 0.85);
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* 3D Flip Card */
+    .survey-card {
+      height: 68px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .survey-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .survey-card.revealed .survey-card-inner {
+      transform: rotateX(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      overflow: hidden;
+    }
+
+    /* Front Face (Hidden Answer) */
+    .card-front {
+      background: linear-gradient(180deg, #2552d6 0%, #15318c 50%, #0e2163 100%);
+      border: 2.5px solid #5983ff;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-front:hover {
+      border-color: var(--gold);
+      filter: brightness(1.08);
+    }
+
+    .rank-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe066, #e69500);
+      color: #090d24;
+      font-size: 1.45rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .front-placeholder {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .front-points-badge {
+      background: rgba(6, 10, 31, 0.72);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 6px 16px;
+      border-radius: 10px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    /* Back Face (Revealed Answer) */
+    .card-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #fff8dc 0%, #ffe082 100%);
+      border: 3px solid var(--gold);
+      color: #090d24;
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.8), 0 4px 14px rgba(255, 204, 0, 0.35);
+    }
+
+    .card-back.no-points {
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      border-color: #94a3b8;
+    }
+
+    .answer-text {
+      font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0b1338;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .answer-rank-tag {
+      background: #0b1338;
+      color: var(--gold);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .answer-score-box {
+      background: #0b1338;
+      color: var(--gold);
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 10px;
+      min-width: 96px;
+      text-align: center;
+      border: 2px solid var(--gold-dark);
+    }
+
+    /* ================= OPERATOR CONTROL PANEL ================= */
+    .operator-panel {
+      background: rgba(8, 12, 34, 0.97);
+      border-top: 3px solid #2b449c;
+      padding: 14px 26px;
+      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.65);
+      z-index: 20;
+    }
+
+    .operator-container {
+      max-width: 1580px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 360px;
+    }
+
+    .answer-input {
+      flex: 1;
+      background: #131c4a;
+      border: 2px solid #3b5bdb;
+      border-radius: 12px;
+      padding: 11px 16px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.35);
+    }
+
+    .manual-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .manual-select {
+      background: #131c4a;
+      color: #fff;
+      border: 1.5px solid #4c6ef5;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #00c853, #009624);
+      box-shadow: 0 3px 12px rgba(0, 200, 83, 0.35);
+      padding: 11px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-manual {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .btn-wrong {
+      background: linear-gradient(135deg, #ff2a4b, #c91832);
+      box-shadow: 0 3px 12px rgba(255, 42, 75, 0.35);
+    }
+
+    .btn-switch {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d24;
+    }
+
+    .btn-reset-x {
+      background: #334155;
+      border: 1px solid #64748b;
+    }
+
+    .btn-reveal-all {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 1.5px solid var(--cyan);
+    }
+
+    .btn-reset-game {
+      background: #1e293b;
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+
+    .status-toast {
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      min-height: 20px;
+    }
+
+    /* ================= GIANT RED X OVERLAY ================= */
+    .big-x-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+    }
+
+    .big-x-overlay.show {
+      animation: bigXPop 0.95s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    .big-x-box {
+      width: 240px;
+      height: 240px;
+      border-radius: 36px;
+      background: rgba(20, 4, 10, 0.9);
+      border: 10px solid var(--red);
+      box-shadow: 0 0 70px rgba(255, 42, 75, 0.95), inset 0 0 35px rgba(255, 42, 75, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10rem;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 0 30px rgba(255, 42, 75, 0.9);
+    }
+
+    @keyframes bigXPop {
+      0% { opacity: 0; transform: scale(0.25) rotate(-12deg); }
+      25% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+      45% { opacity: 1; transform: scale(0.96) rotate(-2deg); }
+      75% { opacity: 1; transform: scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+
+    /* ================= VICTORY MODAL ================= */
+    .victory-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 20, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .victory-modal.show {
+      display: flex;
+    }
+
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .victory-card {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(160deg, #162366 0%, #0b1138 100%);
+      border: 4px solid var(--gold);
+      border-radius: 28px;
+      padding: 36px 42px;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(255, 204, 0, 0.5);
+      animation: modalScaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalScaleIn {
+      from { opacity: 0; transform: scale(0.8) translateY(30px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .trophy-icon {
+      font-size: 4.5rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 18px rgba(255, 204, 0, 0.75));
+    }
+
+    .winner-headline {
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 15%, #ffd54f 65%, #ff9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 22px;
+    }
+
+    .final-scores-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .final-team-box {
+      background: rgba(6, 10, 31, 0.85);
+      border: 2px solid #3b5bdb;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .final-team-box.champion {
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(255, 204, 0, 0.4);
+    }
+
+    .final-team-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .final-team-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .total-overall-box {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1.5px solid var(--cyan);
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 26px;
+    }
+
+    .btn-play-again {
+      background: linear-gradient(135deg, #ffcc00, #ff9800);
+      color: #090d24;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 14px 34px;
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(255, 193, 7, 0.45);
+    }
+
+    @media (max-width: 1120px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+      .team-panel {
+        flex-direction: row;
+        padding: 14px 20px;
+      }
+      .score-box {
+        width: auto;
+        min-width: 140px;
+        margin: 0 14px;
+        padding: 10px 18px;
+      }
+      .score-value {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-group">
+      <!-- Custom TV Quiz Show Emblem SVG Logo -->
+      <div class="logo-badge" title="Family 100 Penalaran Umum">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" fill="#0B1338" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M14 24L32 12L50 24L44 48H20L14 24Z" fill="#1D4ED8" stroke="#FFCC00" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="32" y="34" text-anchor="middle" fill="#FFCC00" font-family="Arial Black, sans-serif" font-weight="900" font-size="14">100</text>
+          <circle cx="32" cy="14" r="3" fill="#00E5FF"/>
+          <circle cx="16" cy="25" r="2.5" fill="#FFCC00"/>
+          <circle cx="48" cy="25" r="2.5" fill="#FFCC00"/>
+          <rect x="22" y="40" width="20" height="4" rx="2" fill="#00E676"/>
+        </svg>
+      </div>
+      <div class="title-block">
+        <h1>FAMILY 100 – PENALARAN UMUM</h1>
+        <p>Matematika, Bahasa Indonesia, Bahasa Inggris</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="subject-pill" id="subjectIndicator">Kategori: Matematika Umum</div>
+      <div class="question-badge" id="questionIndicator">Soal 1 dari 10</div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main class="stage">
+    <!-- TEAM 1 PANEL -->
+    <aside class="team-panel active" id="panelTeam1">
+      <div class="turn-indicator">Giliran Bermain</div>
+      <input type="text" class="team-name-input" id="nameTeam1" value="TIM 1" aria-label="Nama Tim 1" />
+      <div class="score-box" id="scoreBox1">
+        <div class="score-label">SKOR TIM</div>
+        <div class="score-value" id="scoreTeam1">0</div>
+      </div>
+      <div class="strikes-wrapper">
+        <div class="strikes-title">KESALAHAN</div>
+        <div class="strikes-box" id="strikesTeam1">
+          <div class="strike-slot">❌</div>
+          <div class="strike-slot">❌</div>
+          <div class="strike-slot">❌</div>
+        </div>
+        <div class="turn-exhausted-badge" id="exhaustedTeam1">GILIRAN HABIS (3❌)</div>
+      </div>
+    </aside>
+
+    <!-- CENTER QUIZ BOARD -->
+    <section class="board-center">
+      <div class="question-box">
+        <div class="question-text" id="questionText">Memuat pertanyaan...</div>
+      </div>
+
+      <div class="survey-board" id="surveyBoard">
+        <!-- 5 Survey Cards Generated via JS -->
+      </div>
+    </section>
+
+    <!-- TEAM 2 PANEL -->
+    <aside class="team-panel" id="panelTeam2">
+      <div class="turn-indicator">Giliran Bermain</div>
+      <input type="text" class="team-name-input" id="nameTeam2" value="TIM 2" aria-label="Nama Tim 2" />
+      <div class="score-box" id="scoreBox2">
+        <div class="score-label">SKOR TIM</div>
+        <div class="score-value" id="scoreTeam2">0</div>
+      </div>
+      <div class="strikes-wrapper">
+        <div class="strikes-title">KESALAHAN</div>
+        <div class="strikes-box" id="strikesTeam2">
+          <div class="strike-slot">❌</div>
+          <div class="strike-slot">❌</div>
+          <div class="strike-slot">❌</div>
+        </div>
+        <div class="turn-exhausted-badge" id="exhaustedTeam2">GILIRAN HABIS (3❌)</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- OPERATOR CONTROL PANEL -->
+  <footer class="operator-panel">
+    <div class="operator-container">
+      <div class="input-group">
+        <input
+          type="text"
+          class="answer-input"
+          id="answerInput"
+          placeholder="Ketik jawaban peserta lalu tekan Enter..."
+          autocomplete="off"
+        />
+        <button class="btn-check" id="btnCheck" title="Cocokkan jawaban otomatis">
+          ✔ Cek Jawaban
+        </button>
+      </div>
+
+      <!-- Manual Select menggunakan kode 1-5 agar teks jawaban tidak bocor di dropdown -->
+      <div class="manual-group">
+        <select class="manual-select" id="manualRankSelect" aria-label="Pilih Kode Survei">
+          <option value="1">Survei #1 (100)</option>
+          <option value="2">Survei #2 (80)</option>
+          <option value="3">Survei #3 (60)</option>
+          <option value="4">Survei #4 (40)</option>
+          <option value="5">Survei #5 (20)</option>
+        </select>
+        <button class="btn-manual" id="btnManualReveal" title="Buka jawaban survei terpilih dengan poin">
+          Benar (Manual)
+        </button>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-wrong" id="btnWrong" title="Tambah 1 tanda kesalahan pada tim aktif">
+          Salah / ❌
+        </button>
+        <button class="btn-switch" id="btnSwitchTeam" title="Pindahkan giliran bermain">
+          ⇄ Ganti Tim
+        </button>
+        <button class="btn-reset-x" id="btnResetX" title="Hapus tanda ❌ pada babak ini">
+          Reset X
+        </button>
+        <button class="btn-reveal-all" id="btnRevealAll" title="Buka sisa jawaban tanpa menambah poin">
+          Buka Semua Jawaban
+        </button>
+        <button class="btn-next" id="btnNextQuestion" title="Lanjut ke soal berikutnya">
+          Soal Berikutnya ➔
+        </button>
+        <button class="btn-reset-game" id="btnResetGame" title="Ulang permainan dari awal">
+          ↻ Reset Game
+        </button>
+      </div>
+
+      <div class="status-toast" id="statusToast">
+        Panel Operator Siap — Tim 1 mendapat giliran pertama.
+      </div>
+    </div>
+  </footer>
+
+  <!-- GIANT RED X OVERLAY -->
+  <div class="big-x-overlay" id="bigXOverlay">
+    <div class="big-x-box">❌</div>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div class="victory-modal" id="victoryModal">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="victory-card">
+      <div class="trophy-icon">🏆</div>
+      <div class="winner-headline" id="winnerHeadline">TIM 1 MENANG!</div>
+
+      <div class="final-scores-grid">
+        <div class="final-team-box" id="finalBox1">
+          <div class="final-team-name" id="finalName1">TIM 1</div>
+          <div class="final-team-score" id="finalScore1">0</div>
+        </div>
+        <div class="final-team-box" id="finalBox2">
+          <div class="final-team-name" id="finalName2">TIM 2</div>
+          <div class="final-team-score" id="finalScore2">0</div>
+        </div>
+      </div>
+
+      <div class="total-overall-box" id="totalOverallText">
+        Total Poin Keseluruhan Pertandingan: 0 Poin
+      </div>
+
+      <button class="btn-play-again" id="btnPlayAgain">
+        ↻ Main Lagi Dari Awal
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. BANK SOAL (10 SOAL UMUM KELAS X - XII: MATEMATIKA, B. INDONESIA, B. INGGRIS)
+       ========================================================================= */
+    const quizData = [
+      {
+        category: "Matematika Umum",
+        question: "Sebutkan jenis-jenis bangun datar segi empat yang sering dipelajari dalam geometri sekolah!",
+        answers: [
+          { rank: 1, text: "Persegi", points: 100, keywords: ["persegi", "bujur sangkar", "square", "empat sama sisi"] },
+          { rank: 2, text: "Persegi Panjang", points: 80, keywords: ["persegi panjang", "rectangle", "empat panjang"] },
+          { rank: 3, text: "Jajar Genjang", points: 60, keywords: ["jajar genjang", "jajargenjang", "parallelogram"] },
+          { rank: 4, text: "Trapesium", points: 40, keywords: ["trapesium", "trapezoid"] },
+          { rank: 5, text: "Belah Ketupat", points: 20, keywords: ["belah ketupat", "ketupat", "rhombus", "layang"] }
+        ]
+      },
+      {
+        category: "Bahasa Indonesia",
+        question: "Sebutkan jenis-jenis majas (gaya bahasa) yang paling sering muncul dalam soal ujian Bahasa Indonesia!",
+        answers: [
+          { rank: 1, text: "Majas Personifikasi", points: 100, keywords: ["personifikasi", "benda mati", "seperti manusia"] },
+          { rank: 2, text: "Majas Hiperbola", points: 80, keywords: ["hiperbola", "berlebihan", "melebih"] },
+          { rank: 3, text: "Majas Metafora", points: 60, keywords: ["metafora", "perbandingan langsung", "kiasan"] },
+          { rank: 4, text: "Majas Simile", points: 40, keywords: ["simile", "asosiasi", "bagaikan", "seperti", "laksana"] },
+          { rank: 5, text: "Majas Ironi", points: 20, keywords: ["ironi", "sindiran", "sarkasme", "sinisme"] }
+        ]
+      },
+      {
+        category: "Bahasa Inggris",
+        question: "Sebutkan 5 jenis Tenses dalam Bahasa Inggris yang paling sering digunakan dalam percakapan maupun ujian!",
+        answers: [
+          { rank: 1, text: "Simple Present Tense", points: 100, keywords: ["simple present", "present tense", "present"] },
+          { rank: 2, text: "Simple Past Tense", points: 80, keywords: ["simple past", "past tense", "past", "lampau"] },
+          { rank: 3, text: "Simple Future Tense", points: 60, keywords: ["simple future", "future tense", "future", "will"] },
+          { rank: 4, text: "Present Continuous Tense", points: 40, keywords: ["present continuous", "continuous", "progressive", "sedang"] },
+          { rank: 5, text: "Present Perfect Tense", points: 20, keywords: ["present perfect", "perfect tense", "perfect"] }
+        ]
+      },
+      {
+        category: "Matematika Umum",
+        question: "Sebutkan ukuran pemusatan dan penyebaran data yang sering dihitung dalam materi Statistika!",
+        answers: [
+          { rank: 1, text: "Mean (Rata-rata)", points: 100, keywords: ["mean", "rata rata", "rata-rata", "rerata", "average"] },
+          { rank: 2, text: "Median (Nilai Tengah)", points: 80, keywords: ["median", "nilai tengah", "tengah"] },
+          { rank: 3, text: "Modus", points: 60, keywords: ["modus", "mode", "sering muncul", "terbanyak"] },
+          { rank: 4, text: "Kuartil", points: 40, keywords: ["kuartil", "quartile", "q1", "q2", "q3"] },
+          { rank: 5, text: "Simpangan Baku / Jangkauan", points: 20, keywords: ["simpangan", "jangkauan", "range", "varians", "standar deviasi"] }
+        ]
+      },
+      {
+        category: "Bahasa Indonesia",
+        question: "Sebutkan unsur-unsur intrinsik yang membangun sebuah karya sastra seperti cerpen atau novel!",
+        answers: [
+          { rank: 1, text: "Tema", points: 100, keywords: ["tema", "gagasan pokok", "ide cerita"] },
+          { rank: 2, text: "Tokoh dan Penokohan", points: 80, keywords: ["tokoh", "penokohan", "watak", "karakter"] },
+          { rank: 3, text: "Alur (Plot)", points: 60, keywords: ["alur", "plot", "jalan cerita"] },
+          { rank: 4, text: "Latar (Setting)", points: 40, keywords: ["latar", "setting", "tempat", "waktu", "suasana"] },
+          { rank: 5, text: "Amanat", points: 20, keywords: ["amanat", "pesan moral", "pesan"] }
+        ]
+      },
+      {
+        category: "Bahasa Inggris",
+        question: "Sebutkan jenis-jenis teks (Genre of Text) yang dipelajari dalam pelajaran Bahasa Inggris SMA!",
+        answers: [
+          { rank: 1, text: "Narrative Text", points: 100, keywords: ["narrative", "naratif", "dongeng", "cerita"] },
+          { rank: 2, text: "Descriptive Text", points: 80, keywords: ["descriptive", "deskriptif", "deskripsi"] },
+          { rank: 3, text: "Procedure Text", points: 60, keywords: ["procedure", "prosedur", "langkah"] },
+          { rank: 4, text: "Recount Text", points: 40, keywords: ["recount", "pengalaman"] },
+          { rank: 5, text: "Report / Exposition Text", points: 20, keywords: ["report", "exposition", "eksposisi", "analytical", "hortatory"] }
+        ]
+      },
+      {
+        category: "Matematika Umum",
+        question: "Sebutkan fungsi trigonometri dasar maupun kebalikannya dalam matematika!",
+        answers: [
+          { rank: 1, text: "Sinus (Sin)", points: 100, keywords: ["sinus", "sin", "sine"] },
+          { rank: 2, text: "Cosinus (Cos)", points: 80, keywords: ["cosinus", "kosinus", "cos", "cosine"] },
+          { rank: 3, text: "Tangen (Tan)", points: 60, keywords: ["tangen", "tan", "tangent"] },
+          { rank: 4, text: "Cotangen (Cot)", points: 40, keywords: ["cotangen", "kotangen", "cot"] },
+          { rank: 5, text: "Secan / Cosecan", points: 20, keywords: ["secan", "sekan", "sec", "cosecan", "kosekan", "csc"] }
+        ]
+      },
+      {
+        category: "Bahasa Indonesia",
+        question: "Sebutkan tanda baca (pungtuasi) yang diatur penggunaannya dalam Ejaan Bahasa Indonesia (EYD)!",
+        answers: [
+          { rank: 1, text: "Tanda Titik (.)", points: 100, keywords: ["titik", "full stop", "period"] },
+          { rank: 2, text: "Tanda Koma (,)", points: 80, keywords: ["koma", "comma"] },
+          { rank: 3, text: "Tanda Tanya (?)", points: 60, keywords: ["tanya", "question mark"] },
+          { rank: 4, text: "Tanda Seru (!)", points: 40, keywords: ["seru", "exclamation"] },
+          { rank: 5, text: "Tanda Petik / Hubung", points: 20, keywords: ["petik", "kutip", "hubung", "titik dua", "kurung"] }
+        ]
+      },
+      {
+        category: "Bahasa Inggris",
+        question: "Sebutkan kelas kata utama (Parts of Speech) dalam tata bahasa Inggris!",
+        answers: [
+          { rank: 1, text: "Noun (Kata Benda)", points: 100, keywords: ["noun", "kata benda", "benda"] },
+          { rank: 2, text: "Verb (Kata Kerja)", points: 80, keywords: ["verb", "kata kerja", "kerja"] },
+          { rank: 3, text: "Adjective (Kata Sifat)", points: 60, keywords: ["adjective", "kata sifat", "sifat"] },
+          { rank: 4, text: "Adverb (Kata Keterangan)", points: 40, keywords: ["adverb", "kata keterangan", "keterangan"] },
+          { rank: 5, text: "Pronoun / Preposition", points: 20, keywords: ["pronoun", "kata ganti", "preposition", "kata depan", "conjunction"] }
+        ]
+      },
+      {
+        category: "Penalaran Umum",
+        question: "Sebutkan istilah yang berkaitan dengan materi Peluang (Probabilitas) dan Kombinatorika!",
+        answers: [
+          { rank: 1, text: "Ruang Sampel & Titik Sampel", points: 100, keywords: ["ruang sampel", "titik sampel", "sampel", "sample space"] },
+          { rank: 2, text: "Permutasi", points: 80, keywords: ["permutasi", "permutation", "urutan"] },
+          { rank: 3, text: "Kombinasi", points: 60, keywords: ["kombinasi", "combination"] },
+          { rank: 4, text: "Faktorial (!)", points: 40, keywords: ["faktorial", "factorial"] },
+          { rank: 5, text: "Frekuensi Harapan", points: 20, keywords: ["frekuensi harapan", "harapan", "kejadian majemuk", "komplemen"] }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. WEB AUDIO API (SYNTHESIZED TV SHOW SOUND EFFECTS)
+       ========================================================================= */
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      // Chime gembira (Benar / Survey Reveal)
+      playCorrect() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.46);
+        });
+      }
+
+      // Buzzer rendah (Salah / Strike)
+      playWrong() {
+        this.init();
+        const now = this.ctx.currentTime;
+        [110, 116.5].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(82, now + 0.65);
+
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.7);
+        });
+      }
+
+      // Fanfare Kemenangan (Victory)
+      playVictory() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const melody = [
+          { f: 523.25, t: 0.0, d: 0.16 },
+          { f: 523.25, t: 0.18, d: 0.16 },
+          { f: 523.25, t: 0.36, d: 0.16 },
+          { f: 659.25, t: 0.54, d: 0.35 },
+          { f: 587.33, t: 0.92, d: 0.2 },
+          { f: 659.25, t: 1.15, d: 0.25 },
+          { f: 783.99, t: 1.45, d: 0.75 }
+        ];
+
+        melody.forEach((n) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + n.t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    /* =========================================================================
+       3. GAME STATE & DOM REFERENCES
+       ========================================================================= */
+    const state = {
+      currentQuestionIndex: 0,
+      activeTeam: 1, // 1 or 2
+      scores: { 1: 0, 2: 0 },
+      strikes: { 1: 0, 2: 0 },
+      revealedRanks: new Set(),
+      gameOver: false
+    };
+
+    const el = {
+      subjectIndicator: document.getElementById("subjectIndicator"),
+      questionIndicator: document.getElementById("questionIndicator"),
+      questionText: document.getElementById("questionText"),
+      surveyBoard: document.getElementById("surveyBoard"),
+      panelTeam1: document.getElementById("panelTeam1"),
+      panelTeam2: document.getElementById("panelTeam2"),
+      nameTeam1: document.getElementById("nameTeam1"),
+      nameTeam2: document.getElementById("nameTeam2"),
+      scoreTeam1: document.getElementById("scoreTeam1"),
+      scoreTeam2: document.getElementById("scoreTeam2"),
+      scoreBox1: document.getElementById("scoreBox1"),
+      scoreBox2: document.getElementById("scoreBox2"),
+      strikesTeam1: document.getElementById("strikesTeam1"),
+      strikesTeam2: document.getElementById("strikesTeam2"),
+      exhaustedTeam1: document.getElementById("exhaustedTeam1"),
+      exhaustedTeam2: document.getElementById("exhaustedTeam2"),
+      answerInput: document.getElementById("answerInput"),
+      manualRankSelect: document.getElementById("manualRankSelect"),
+      statusToast: document.getElementById("statusToast"),
+      bigXOverlay: document.getElementById("bigXOverlay"),
+      victoryModal: document.getElementById("victoryModal"),
+      winnerHeadline: document.getElementById("winnerHeadline"),
+      finalName1: document.getElementById("finalName1"),
+      finalName2: document.getElementById("finalName2"),
+      finalScore1: document.getElementById("finalScore1"),
+      finalScore2: document.getElementById("finalScore2"),
+      finalBox1: document.getElementById("finalBox1"),
+      finalBox2: document.getElementById("finalBox2"),
+      totalOverallText: document.getElementById("totalOverallText"),
+      fireworksCanvas: document.getElementById("fireworksCanvas")
+    };
+
+    /* =========================================================================
+       4. FUZZY MATCHING ENGINE (LEVENSHTEIN + TOKEN & KEYWORD MATCH)
+       ========================================================================= */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshteinDistance(a, b) {
+      const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          if (b.charAt(i - 1) === a.charAt(j - 1)) {
+            matrix[i][j] = matrix[i - 1][j - 1];
+          } else {
+            matrix[i][j] = Math.min(
+              matrix[i - 1][j - 1] + 1,
+              matrix[i][j - 1] + 1,
+              matrix[i - 1][j] + 1
+            );
+          }
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function isFuzzyMatch(userInput, keywords) {
+      const cleanInput = normalizeText(userInput);
+      if (!cleanInput || cleanInput.length < 2) return false;
+
+      for (const kw of keywords) {
+        const cleanKw = normalizeText(kw);
+        if (!cleanKw) continue;
+
+        // 1. Exact or substring match
+        if (cleanInput === cleanKw || cleanInput.includes(cleanKw) || (cleanInput.length >= 4 && cleanKw.includes(cleanInput))) {
+          return true;
+        }
+
+        // 2. Typo tolerance using Levenshtein distance
+        const maxAllowedDist = cleanKw.length <= 4 ? 1 : cleanKw.length <= 8 ? 2 : 3;
+        if (levenshteinDistance(cleanInput, cleanKw) <= maxAllowedDist) {
+          return true;
+        }
+
+        // 3. Word-level fuzzy comparison
+        const inputWords = cleanInput.split(" ");
+        const kwWords = cleanKw.split(" ");
+        for (const iw of inputWords) {
+          if (iw.length < 3) continue;
+          for (const kwWord of kwWords) {
+            if (kwWord.length < 3) continue;
+            const wordDist = kwWord.length <= 5 ? 1 : 2;
+            if (levenshteinDistance(iw, kwWord) <= wordDist) {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       5. RENDERING & UI UPDATES
+       ========================================================================= */
+    function renderQuestion() {
+      const q = quizData[state.currentQuestionIndex];
+      state.revealedRanks.clear();
+
+      el.subjectIndicator.textContent = `Kategori: ${q.category}`;
+      el.questionIndicator.textContent = `Soal ${state.currentQuestionIndex + 1} dari ${quizData.length}`;
+      el.questionText.textContent = q.question;
+
+      el.surveyBoard.innerHTML = "";
+      q.answers.forEach((ans) => {
+        const card = document.createElement("div");
+        card.className = "survey-card";
+        card.id = `surveyCard-${ans.rank}`;
+        card.innerHTML = `
+          <div class="survey-card-inner">
+            <div class="card-face card-front">
+              <div class="rank-circle">${ans.rank}</div>
+              <div class="front-placeholder">• • • • • • • • •</div>
+              <div class="front-points-badge">${ans.points} POIN</div>
+            </div>
+            <div class="card-face card-back" id="cardBack-${ans.rank}">
+              <div class="answer-text">
+                <span class="answer-rank-tag">${ans.rank}</span>
+                <span>${ans.text}</span>
+              </div>
+              <div class="answer-score-box">${ans.points}</div>
+            </div>
+          </div>
+        `;
+        // Klik kartu langsung oleh operator juga bisa membuka jawaban dengan poin
+        card.addEventListener("click", () => revealSurveyAnswer(ans.rank, true));
+        el.surveyBoard.appendChild(card);
+      });
+
+      updateTeamUI();
+    }
+
+    function updateTeamUI() {
+      el.scoreTeam1.textContent = state.scores[1];
+      el.scoreTeam2.textContent = state.scores[2];
+
+      el.panelTeam1.classList.toggle("active", state.activeTeam === 1);
+      el.panelTeam2.classList.toggle("active", state.activeTeam === 2);
+
+      [1, 2].forEach((teamNum) => {
+        const container = teamNum === 1 ? el.strikesTeam1 : el.strikesTeam2;
+        const badge = teamNum === 1 ? el.exhaustedTeam1 : el.exhaustedTeam2;
+        const slots = container.querySelectorAll(".strike-slot");
+
+        slots.forEach((slot, i) => {
+          slot.classList.toggle("filled", i < state.strikes[teamNum]);
+        });
+
+        badge.classList.toggle("show", state.strikes[teamNum] >= 3);
+      });
+    }
+
+    function setStatus(msg, color = "#00e5ff") {
+      el.statusToast.textContent = msg;
+      el.statusToast.style.color = color;
+    }
+
+    function spawnFloatingPoints(teamNum, points) {
+      const targetBox = teamNum === 1 ? el.scoreBox1 : el.scoreBox2;
+      const floater = document.createElement("div");
+      floater.className = "floating-points";
+      floater.textContent = `+${points} POIN!`;
+      targetBox.appendChild(floater);
+      setTimeout(() => floater.remove(), 1500);
+    }
+
+    function triggerBigRedX() {
+      el.bigXOverlay.classList.remove("show");
+      void el.bigXOverlay.offsetWidth; // Force reflow to restart animation
+      el.bigXOverlay.classList.add("show");
+    }
+
+    /* =========================================================================
+       6. CORE GAME ACTIONS
+       ========================================================================= */
+    function revealSurveyAnswer(rank, awardPoints = true) {
+      if (state.revealedRanks.has(rank)) {
+        setStatus(`Survei #${rank} sudah terbuka sebelumnya (tidak ada poin ganda).`, "#ffcc00");
+        return false;
+      }
+
+      const q = quizData[state.currentQuestionIndex];
+      const answerObj = q.answers.find((a) => a.rank === rank);
+      if (!answerObj) return false;
+
+      state.revealedRanks.add(rank);
+      const cardEl = document.getElementById(`surveyCard-${rank}`);
+      const backEl = document.getElementById(`cardBack-${rank}`);
+
+      if (!awardPoints && backEl) {
+        backEl.classList.add("no-points");
+      }
+
+      if (cardEl) {
+        cardEl.classList.add("revealed");
+      }
+
+      if (awardPoints) {
+        sfx.playCorrect();
+        const active = state.activeTeam;
+        state.scores[active] += answerObj.points;
+        updateTeamUI();
+        spawnFloatingPoints(active, answerObj.points);
+
+        const teamName = active === 1 ? el.nameTeam1.value : el.nameTeam2.value;
+        setStatus(`BENAR! Survei #${rank} terbuka (+${answerObj.points} Poin untuk ${teamName}).`, "#00e676");
+      }
+
+      return true;
+    }
+
+    function handleCheckAnswer() {
+      const rawInput = el.answerInput.value.trim();
+      if (!rawInput) {
+        setStatus("Ketik jawaban peserta terlebih dahulu pada kolom input.", "#ffcc00");
+        el.answerInput.focus();
+        return;
+      }
+
+      const q = quizData[state.currentQuestionIndex];
+      let matchedAnswer = null;
+
+      for (const ans of q.answers) {
+        if (isFuzzyMatch(rawInput, ans.keywords)) {
+          matchedAnswer = ans;
+          break;
+        }
+      }
+
+      if (matchedAnswer) {
+        if (state.revealedRanks.has(matchedAnswer.rank)) {
+          setStatus(`Jawaban "${rawInput}" cocok dengan Survei #${matchedAnswer.rank}, namun sudah terbuka!`, "#ffcc00");
+        } else {
+          revealSurveyAnswer(matchedAnswer.rank, true);
+        }
+      } else {
+        setStatus(`Jawaban "${rawInput}" tidak ditemukan dalam daftar survei! Tekan [Salah / ❌] atau cek manual.`, "#ff6b81");
+      }
+
+      el.answerInput.value = "";
+      el.answerInput.focus();
+    }
+
+    function handleWrongStrike() {
+      sfx.playWrong();
+      triggerBigRedX();
+
+      const active = state.activeTeam;
+      if (state.strikes[active] < 3) {
+        state.strikes[active] += 1;
+      }
+      updateTeamUI();
+
+      const teamName = active === 1 ? el.nameTeam1.value : el.nameTeam2.value;
+      if (state.strikes[active] >= 3) {
+        setStatus(`PERINGATAN: ${teamName} sudah 3 kali ❌! Giliran tim tersebut habis — silakan Ganti Tim.`, "#ff2a4b");
+      } else {
+        setStatus(`SALAH! ${teamName} mendapat tanda ❌ (${state.strikes[active]}/3).`, "#ff2a4b");
+      }
+    }
+
+    function handleSwitchTeam() {
+      state.activeTeam = state.activeTeam === 1 ? 2 : 1;
+      updateTeamUI();
+      const teamName = state.activeTeam === 1 ? el.nameTeam1.value : el.nameTeam2.value;
+      setStatus(`Giliran bermain berpindah ke ${teamName}.`, "#ffcc00");
+    }
+
+    function handleResetStrikes() {
+      state.strikes[1] = 0;
+      state.strikes[2] = 0;
+      updateTeamUI();
+      setStatus("Semua tanda ❌ pada babak berjalan telah di-reset.", "#00e5ff");
+    }
+
+    function handleRevealAllUnanswered() {
+      const q = quizData[state.currentQuestionIndex];
+      let openedCount = 0;
+      q.answers.forEach((ans, idx) => {
+        if (!state.revealedRanks.has(ans.rank)) {
+          setTimeout(() => {
+            revealSurveyAnswer(ans.rank, false);
+          }, idx * 140);
+          openedCount++;
+        }
+      });
+
+      if (openedCount > 0) {
+        setStatus("Membuka sisa jawaban survei yang belum tertebak (tanpa tambahan poin).", "#c084fc");
+      } else {
+        setStatus("Semua jawaban survei pada soal ini sudah terbuka.", "#00e5ff");
+      }
+    }
+
+    function handleNextQuestion() {
+      if (state.currentQuestionIndex < quizData.length - 1) {
+        state.currentQuestionIndex += 1;
+        state.strikes[1] = 0;
+        state.strikes[2] = 0;
+        el.answerInput.value = "";
+        renderQuestion();
+        setStatus(`Memasuki Soal ${state.currentQuestionIndex + 1} dari ${quizData.length}. Tanda ❌ di-reset.`, "#00e5ff");
+      } else {
+        showVictoryScreen();
+      }
+    }
+
+    function handleResetGame() {
+      stopFireworks();
+      el.victoryModal.classList.remove("show");
+      state.currentQuestionIndex = 0;
+      state.activeTeam = 1;
+      state.scores = { 1: 0, 2: 0 };
+      state.strikes = { 1: 0, 2: 0 };
+      state.revealedRanks.clear();
+      state.gameOver = false;
+      el.answerInput.value = "";
+      renderQuestion();
+      setStatus("Permainan di-reset dari awal! Skor kedua tim kembali 0.", "#00e5ff");
+    }
+
+    /* =========================================================================
+       7. VICTORY SCREEN & FIREWORKS ANIMATION
+       ========================================================================= */
+    let fireworksAnimId = null;
+
+    function showVictoryScreen() {
+      state.gameOver = true;
+      sfx.playVictory();
+
+      const t1Name = el.nameTeam1.value.trim() || "TIM 1";
+      const t2Name = el.nameTeam2.value.trim() || "TIM 2";
+      const s1 = state.scores[1];
+      const s2 = state.scores[2];
+      const totalAll = s1 + s2;
+
+      el.finalName1.textContent = t1Name;
+      el.finalName2.textContent = t2Name;
+      el.finalScore1.textContent = s1;
+      el.finalScore2.textContent = s2;
+      el.totalOverallText.textContent = `Total Poin Keseluruhan Pertandingan: ${totalAll} Poin`;
+
+      el.finalBox1.classList.remove("champion");
+      el.finalBox2.classList.remove("champion");
+
+      if (s1 > s2) {
+        el.winnerHeadline.textContent = `${t1Name.toUpperCase()} MENANG!`;
+        el.finalBox1.classList.add("champion");
+      } else if (s2 > s1) {
+        el.winnerHeadline.textContent = `${t2Name.toUpperCase()} MENANG!`;
+        el.finalBox2.classList.add("champion");
+      } else {
+        el.winnerHeadline.textContent = "HASIL SERI!";
+        el.finalBox1.classList.add("champion");
+        el.finalBox2.classList.add("champion");
+      }
+
+      el.victoryModal.classList.add("show");
+      startFireworks();
+    }
+
+    function startFireworks() {
+      const canvas = el.fireworksCanvas;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ["#ffcc00", "#00e5ff", "#00e676", "#ff2a4b", "#c084fc", "#ffffff"];
+
+      function createBurst() {
+        const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42;
+          const speed = Math.random() * 4.5 + 1.5;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color,
+            size: Math.random() * 3 + 2
+          });
+        }
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (frame % 28 === 0) createBurst();
+        frame++;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05; // gravity
+          p.alpha -= 0.014;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        fireworksAnimId = requestAnimationFrame(animate);
+      }
+
+      createBurst();
+      animate();
+    }
+
+    function stopFireworks() {
+      if (fireworksAnimId) {
+        cancelAnimationFrame(fireworksAnimId);
+        fireworksAnimId = null;
+      }
+    }
+
+    /* =========================================================================
+       8. EVENT LISTENERS
+       ========================================================================= */
+    document.getElementById("btnCheck").addEventListener("click", handleCheckAnswer);
+    el.answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleCheckAnswer();
+      }
+    });
+
+    document.getElementById("btnManualReveal").addEventListener("click", () => {
+      const rank = parseInt(el.manualRankSelect.value, 10);
+      revealSurveyAnswer(rank, true);
+    });
+
+    document.getElementById("btnWrong").addEventListener("click", handleWrongStrike);
+    document.getElementById("btnSwitchTeam").addEventListener("click", handleSwitchTeam);
+    document.getElementById("btnResetX").addEventListener("click", handleResetStrikes);
+    document.getElementById("btnRevealAll").addEventListener("click", handleRevealAllUnanswered);
+    document.getElementById("btnNextQuestion").addEventListener("click", handleNextQuestion);
+    document.getElementById("btnResetGame").addEventListener("click", handleResetGame);
+    document.getElementById("btnPlayAgain").addEventListener("click", handleResetGame);
+
+    // Initialize first round
+    renderQuestion();
+  </script>
+</body>
+</html>
