@@ -115,6 +115,8 @@
       font-weight: 700;
       font-size: 0.95rem;
       white-space: nowrap;
+      cursor: pointer;
+      color-scheme: dark;
     }
 
     /* ================= MAIN STAGE ================= */
@@ -825,12 +827,11 @@
       </div>
       <div class="title-block">
         <h1>FAMILY 100 – PENALARAN UMUM</h1>
-        <p>Matematika, Bahasa Indonesia, Bahasa Inggris</p>
       </div>
     </div>
 
     <div class="header-meta">
-      <div class="subject-pill" id="subjectIndicator">Kategori: Matematika Umum</div>
+      <select class="subject-pill" id="subjectIndicator" aria-label="Pilih kategori"></select>
       <div class="question-badge" id="questionIndicator">Soal 1 dari 10</div>
     </div>
   </header>
@@ -979,120 +980,173 @@
 
   <script>
     /* =========================================================================
-       1. BANK SOAL (10 SOAL UMUM KELAS X - XII: MATEMATIKA, B. INDONESIA, B. INGGRIS)
+       1. BANK SOAL (100 SOAL, 10 BAB, TINGKAT KELAS X SMA)
        ========================================================================= */
-    const quizData = [
+    const chapterQuestions = [
       {
-        category: "Matematika Umum",
-        question: "Sebutkan jenis-jenis bangun datar segi empat yang sering dipelajari dalam geometri sekolah!",
-        answers: [
-          { rank: 1, text: "Persegi", points: 100, keywords: ["persegi", "bujur sangkar", "square", "empat sama sisi"] },
-          { rank: 2, text: "Persegi Panjang", points: 80, keywords: ["persegi panjang", "rectangle", "empat panjang"] },
-          { rank: 3, text: "Jajar Genjang", points: 60, keywords: ["jajar genjang", "jajargenjang", "parallelogram"] },
-          { rank: 4, text: "Trapesium", points: 40, keywords: ["trapesium", "trapezoid"] },
-          { rank: 5, text: "Belah Ketupat", points: 20, keywords: ["belah ketupat", "ketupat", "rhombus", "layang"] }
+        chapter: "Bab 1: Matematika",
+        questions: [
+          ["Sebutkan jenis bilangan yang termasuk bilangan real!", ["Bilangan asli", "Bilangan cacah", "Bilangan bulat", "Bilangan rasional", "Bilangan irasional"]],
+          ["Sebutkan contoh bilangan bulat negatif!", ["Minus satu", "Minus dua", "Minus tiga", "Minus empat", "Minus lima"]],
+          ["Sebutkan operasi hitung dasar dalam matematika!", ["Penjumlahan", "Pengurangan", "Perkalian", "Pembagian", "Pangkat"]],
+          ["Sebutkan nama bangun datar yang memiliki tiga sisi!", ["Segitiga sama sisi", "Segitiga sama kaki", "Segitiga siku-siku", "Segitiga sembarang", "Segitiga tumpul"]],
+          ["Sebutkan nama bangun datar segi empat!", ["Persegi", "Persegi panjang", "Jajar genjang", "Trapesium", "Belah ketupat"]],
+          ["Sebutkan bagian-bagian utama dalam bentuk aljabar!", ["Variabel", "Koefisien", "Konstanta", "Suku", "Pangkat"]],
+          ["Sebutkan contoh variabel yang sering dipakai dalam aljabar!", ["x", "y", "a", "b", "n"]],
+          ["Sebutkan satuan panjang dalam sistem metrik!", ["Kilometer", "Hektometer", "Dekameter", "Meter", "Sentimeter"]],
+          ["Sebutkan ukuran yang dapat digunakan untuk menyajikan data!", ["Tabel", "Diagram batang", "Diagram garis", "Diagram lingkaran", "Piktogram"]],
+          ["Sebutkan nama sudut berdasarkan besar sudutnya!", ["Sudut lancip", "Sudut siku-siku", "Sudut tumpul", "Sudut lurus", "Sudut refleks"]]
         ]
       },
       {
-        category: "Bahasa Indonesia",
-        question: "Sebutkan jenis-jenis majas (gaya bahasa) yang paling sering muncul dalam soal ujian Bahasa Indonesia!",
-        answers: [
-          { rank: 1, text: "Majas Personifikasi", points: 100, keywords: ["personifikasi", "benda mati", "seperti manusia"] },
-          { rank: 2, text: "Majas Hiperbola", points: 80, keywords: ["hiperbola", "berlebihan", "melebih"] },
-          { rank: 3, text: "Majas Metafora", points: 60, keywords: ["metafora", "perbandingan langsung", "kiasan"] },
-          { rank: 4, text: "Majas Simile", points: 40, keywords: ["simile", "asosiasi", "bagaikan", "seperti", "laksana"] },
-          { rank: 5, text: "Majas Ironi", points: 20, keywords: ["ironi", "sindiran", "sarkasme", "sinisme"] }
+        chapter: "Bab 2: Fisika",
+        questions: [
+          ["Sebutkan besaran pokok dalam SI!", ["Panjang", "Massa", "Waktu", "Suhu", "Kuat arus listrik"]],
+          ["Sebutkan satuan untuk besaran panjang!", ["Kilometer", "Meter", "Sentimeter", "Milimeter", "Mikrometer"]],
+          ["Sebutkan alat ukur yang biasa digunakan di laboratorium!", ["Mistar", "Neraca", "Stopwatch", "Termometer", "Jangka sorong"]],
+          ["Sebutkan contoh sumber energi!", ["Matahari", "Angin", "Air", "Batu bara", "Minyak bumi"]],
+          ["Sebutkan bentuk perubahan wujud benda!", ["Mencair", "Membeku", "Menguap", "Mengembun", "Menyublim"]],
+          ["Sebutkan contoh gaya dalam kehidupan sehari-hari!", ["Gaya otot", "Gaya gesek", "Gaya gravitasi", "Gaya magnet", "Gaya listrik"]],
+          ["Sebutkan benda yang dapat menjadi penghantar listrik!", ["Tembaga", "Aluminium", "Besi", "Perak", "Grafit"]],
+          ["Sebutkan warna cahaya yang tampak pada pelangi!", ["Merah", "Jingga", "Kuning", "Hijau", "Biru"]],
+          ["Sebutkan alat atau benda yang menggunakan magnet!", ["Kompas", "Bel listrik", "Speaker", "Motor listrik", "Pintu kulkas"]],
+          ["Sebutkan contoh sumber bunyi!", ["Gitar", "Drum", "Bel", "Seruling", "Pita suara"]]
         ]
       },
       {
-        category: "Bahasa Inggris",
-        question: "Sebutkan 5 jenis Tenses dalam Bahasa Inggris yang paling sering digunakan dalam percakapan maupun ujian!",
-        answers: [
-          { rank: 1, text: "Simple Present Tense", points: 100, keywords: ["simple present", "present tense", "present"] },
-          { rank: 2, text: "Simple Past Tense", points: 80, keywords: ["simple past", "past tense", "past", "lampau"] },
-          { rank: 3, text: "Simple Future Tense", points: 60, keywords: ["simple future", "future tense", "future", "will"] },
-          { rank: 4, text: "Present Continuous Tense", points: 40, keywords: ["present continuous", "continuous", "progressive", "sedang"] },
-          { rank: 5, text: "Present Perfect Tense", points: 20, keywords: ["present perfect", "perfect tense", "perfect"] }
+        chapter: "Bab 3: Kimia",
+        questions: [
+          ["Sebutkan wujud zat yang umum dipelajari dalam kimia!", ["Padat", "Cair", "Gas", "Plasma", "Koloid"]],
+          ["Sebutkan contoh unsur kimia yang dikenal sehari-hari!", ["Oksigen", "Hidrogen", "Karbon", "Besi", "Emas"]],
+          ["Sebutkan contoh senyawa kimia!", ["Air", "Garam dapur", "Karbon dioksida", "Gula", "Soda kue"]],
+          ["Sebutkan contoh campuran yang mudah ditemui!", ["Udara", "Air laut", "Teh manis", "Susu", "Tanah"]],
+          ["Sebutkan alat keselamatan di laboratorium kimia!", ["Jas laboratorium", "Kacamata pelindung", "Sarung tangan", "Masker", "Sepatu tertutup"]],
+          ["Sebutkan nama partikel penyusun atom!", ["Proton", "Neutron", "Elektron", "Nukleon", "Ion"]],
+          ["Sebutkan contoh perubahan kimia!", ["Besi berkarat", "Kayu terbakar", "Telur dimasak", "Buah membusuk", "Susu menjadi basi"]],
+          ["Sebutkan contoh perubahan fisika!", ["Es mencair", "Air membeku", "Kertas dipotong", "Gula larut", "Kapur barus menyublim"]],
+          ["Sebutkan contoh asam yang dijumpai sehari-hari!", ["Cuka", "Air jeruk", "Asam jawa", "Yoghurt", "Minuman bersoda"]],
+          ["Sebutkan nama kelompok unsur pada tabel periodik!", ["Logam alkali", "Logam alkali tanah", "Halogen", "Gas mulia", "Logam transisi"]]
         ]
       },
       {
-        category: "Matematika Umum",
-        question: "Sebutkan ukuran pemusatan dan penyebaran data yang sering dihitung dalam materi Statistika!",
-        answers: [
-          { rank: 1, text: "Mean (Rata-rata)", points: 100, keywords: ["mean", "rata rata", "rata-rata", "rerata", "average"] },
-          { rank: 2, text: "Median (Nilai Tengah)", points: 80, keywords: ["median", "nilai tengah", "tengah"] },
-          { rank: 3, text: "Modus", points: 60, keywords: ["modus", "mode", "sering muncul", "terbanyak"] },
-          { rank: 4, text: "Kuartil", points: 40, keywords: ["kuartil", "quartile", "q1", "q2", "q3"] },
-          { rank: 5, text: "Simpangan Baku / Jangkauan", points: 20, keywords: ["simpangan", "jangkauan", "range", "varians", "standar deviasi"] }
+        chapter: "Bab 4: Biologi",
+        questions: [
+          ["Sebutkan bagian utama sel!", ["Membran sel", "Sitoplasma", "Inti sel", "Mitokondria", "Ribosom"]],
+          ["Sebutkan kebutuhan dasar tumbuhan untuk fotosintesis!", ["Cahaya matahari", "Air", "Karbon dioksida", "Klorofil", "Mineral"]],
+          ["Sebutkan organ utama dalam sistem pencernaan manusia!", ["Mulut", "Kerongkongan", "Lambung", "Usus halus", "Usus besar"]],
+          ["Sebutkan organ dalam sistem pernapasan manusia!", ["Hidung", "Faring", "Trakea", "Bronkus", "Paru-paru"]],
+          ["Sebutkan contoh kelompok hewan vertebrata!", ["Ikan", "Amfibi", "Reptil", "Burung", "Mamalia"]],
+          ["Sebutkan contoh hewan mamalia!", ["Kucing", "Anjing", "Sapi", "Kelelawar", "Paus"]],
+          ["Sebutkan bagian tumbuhan yang mudah dikenali!", ["Akar", "Batang", "Daun", "Bunga", "Buah"]],
+          ["Sebutkan contoh ekosistem!", ["Hutan", "Sungai", "Danau", "Laut", "Sawah"]],
+          ["Sebutkan contoh makhluk hidup yang berperan sebagai produsen!", ["Rumput", "Padi", "Pohon mangga", "Ganggang", "Fitoplankton"]],
+          ["Sebutkan contoh cara menjaga kesehatan tubuh!", ["Makan bergizi", "Olahraga", "Tidur cukup", "Minum air", "Menjaga kebersihan"]]
         ]
       },
       {
-        category: "Bahasa Indonesia",
-        question: "Sebutkan unsur-unsur intrinsik yang membangun sebuah karya sastra seperti cerpen atau novel!",
-        answers: [
-          { rank: 1, text: "Tema", points: 100, keywords: ["tema", "gagasan pokok", "ide cerita"] },
-          { rank: 2, text: "Tokoh dan Penokohan", points: 80, keywords: ["tokoh", "penokohan", "watak", "karakter"] },
-          { rank: 3, text: "Alur (Plot)", points: 60, keywords: ["alur", "plot", "jalan cerita"] },
-          { rank: 4, text: "Latar (Setting)", points: 40, keywords: ["latar", "setting", "tempat", "waktu", "suasana"] },
-          { rank: 5, text: "Amanat", points: 20, keywords: ["amanat", "pesan moral", "pesan"] }
+        chapter: "Bab 5: Bahasa Indonesia",
+        questions: [
+          ["Sebutkan unsur yang dapat ditemukan dalam teks cerita!", ["Tokoh", "Latar", "Alur", "Tema", "Amanat"]],
+          ["Sebutkan jenis kata berdasarkan kelas katanya!", ["Kata benda", "Kata kerja", "Kata sifat", "Kata keterangan", "Kata ganti"]],
+          ["Sebutkan tanda baca yang sering digunakan dalam kalimat!", ["Titik", "Koma", "Tanda tanya", "Tanda seru", "Titik dua"]],
+          ["Sebutkan bagian umum dalam surat resmi!", ["Kop surat", "Tanggal surat", "Nomor surat", "Salam pembuka", "Tanda tangan"]],
+          ["Sebutkan unsur yang biasanya ada dalam berita!", ["Apa", "Siapa", "Kapan", "Di mana", "Mengapa"]],
+          ["Sebutkan jenis puisi berdasarkan bentuknya!", ["Puisi lama", "Puisi baru", "Puisi bebas", "Pantun", "Syair"]],
+          ["Sebutkan contoh majas yang dipelajari di sekolah!", ["Personifikasi", "Hiperbola", "Metafora", "Simile", "Ironi"]],
+          ["Sebutkan jenis teks berdasarkan tujuan penulisannya!", ["Narasi", "Deskripsi", "Eksposisi", "Argumentasi", "Persuasi"]],
+          ["Sebutkan bagian struktur teks eksposisi!", ["Tesis", "Rangkaian argumen", "Penegasan ulang", "Fakta", "Opini"]],
+          ["Sebutkan sumber informasi untuk menulis laporan!", ["Buku", "Wawancara", "Pengamatan", "Koran", "Situs internet"]]
         ]
       },
       {
-        category: "Bahasa Inggris",
-        question: "Sebutkan jenis-jenis teks (Genre of Text) yang dipelajari dalam pelajaran Bahasa Inggris SMA!",
-        answers: [
-          { rank: 1, text: "Narrative Text", points: 100, keywords: ["narrative", "naratif", "dongeng", "cerita"] },
-          { rank: 2, text: "Descriptive Text", points: 80, keywords: ["descriptive", "deskriptif", "deskripsi"] },
-          { rank: 3, text: "Procedure Text", points: 60, keywords: ["procedure", "prosedur", "langkah"] },
-          { rank: 4, text: "Recount Text", points: 40, keywords: ["recount", "pengalaman"] },
-          { rank: 5, text: "Report / Exposition Text", points: 20, keywords: ["report", "exposition", "eksposisi", "analytical", "hortatory"] }
+        chapter: "Bab 6: Bahasa Inggris",
+        questions: [
+          ["Sebutkan contoh greetings dalam bahasa Inggris!", ["Hello", "Hi", "Good morning", "Good afternoon", "Good evening"]],
+          ["Sebutkan kata ganti orang dalam bahasa Inggris!", ["I", "You", "He", "She", "They"]],
+          ["Sebutkan nama hari dalam bahasa Inggris!", ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]],
+          ["Sebutkan nama bulan dalam bahasa Inggris!", ["January", "February", "March", "April", "May"]],
+          ["Sebutkan kata kerja sederhana dalam bahasa Inggris!", ["Eat", "Drink", "Read", "Write", "Walk"]],
+          ["Sebutkan warna dalam bahasa Inggris!", ["Red", "Blue", "Yellow", "Green", "Black"]],
+          ["Sebutkan anggota keluarga dalam bahasa Inggris!", ["Father", "Mother", "Brother", "Sister", "Grandmother"]],
+          ["Sebutkan benda yang biasa ditemukan di kelas dalam bahasa Inggris!", ["Book", "Pencil", "Chair", "Table", "Whiteboard"]],
+          ["Sebutkan kata tanya dalam bahasa Inggris!", ["Who", "What", "Where", "When", "Why"]],
+          ["Sebutkan ungkapan sederhana untuk berterima kasih atau meminta maaf!", ["Thank you", "Thanks", "You are welcome", "Sorry", "Excuse me"]]
         ]
       },
       {
-        category: "Matematika Umum",
-        question: "Sebutkan fungsi trigonometri dasar maupun kebalikannya dalam matematika!",
-        answers: [
-          { rank: 1, text: "Sinus (Sin)", points: 100, keywords: ["sinus", "sin", "sine"] },
-          { rank: 2, text: "Cosinus (Cos)", points: 80, keywords: ["cosinus", "kosinus", "cos", "cosine"] },
-          { rank: 3, text: "Tangen (Tan)", points: 60, keywords: ["tangen", "tan", "tangent"] },
-          { rank: 4, text: "Cotangen (Cot)", points: 40, keywords: ["cotangen", "kotangen", "cot"] },
-          { rank: 5, text: "Secan / Cosecan", points: 20, keywords: ["secan", "sekan", "sec", "cosecan", "kosekan", "csc"] }
+        chapter: "Bab 7: Sejarah",
+        questions: [
+          ["Sebutkan contoh sumber sejarah tertulis!", ["Prasasti", "Naskah", "Surat", "Buku harian", "Koran lama"]],
+          ["Sebutkan contoh sumber sejarah lisan!", ["Wawancara saksi", "Cerita rakyat", "Kesaksian veteran", "Tradisi lisan", "Rekaman pidato"]],
+          ["Sebutkan kerajaan Hindu-Buddha yang pernah ada di Indonesia!", ["Kutai", "Tarumanegara", "Sriwijaya", "Mataram Kuno", "Majapahit"]],
+          ["Sebutkan kerajaan Islam yang pernah ada di Indonesia!", ["Samudra Pasai", "Demak", "Aceh", "Banten", "Mataram Islam"]],
+          ["Sebutkan tokoh yang dikenal dalam sejarah perjuangan Indonesia!", ["Soekarno", "Mohammad Hatta", "Ki Hajar Dewantara", "Cut Nyak Dien", "Pangeran Diponegoro"]],
+          ["Sebutkan organisasi pergerakan nasional Indonesia!", ["Budi Utomo", "Sarekat Islam", "Indische Partij", "Perhimpunan Indonesia", "PNI"]],
+          ["Sebutkan tokoh yang ikut merumuskan kemerdekaan Indonesia!", ["Soekarno", "Mohammad Hatta", "Ahmad Soebardjo", "Mohammad Yamin", "Soepomo"]],
+          ["Sebutkan peninggalan sejarah dari masa lampau!", ["Candi", "Prasasti", "Arca", "Benteng", "Masjid kuno"]],
+          ["Sebutkan negara yang pernah menjajah atau menduduki Indonesia!", ["Portugis", "Belanda", "Inggris", "Jepang", "Spanyol"]],
+          ["Sebutkan cara sejarawan mempelajari masa lalu!", ["Mencari sumber", "Memeriksa keaslian sumber", "Membandingkan bukti", "Mewawancarai saksi", "Menulis hasil penelitian"]]
         ]
       },
       {
-        category: "Bahasa Indonesia",
-        question: "Sebutkan tanda baca (pungtuasi) yang diatur penggunaannya dalam Ejaan Bahasa Indonesia (EYD)!",
-        answers: [
-          { rank: 1, text: "Tanda Titik (.)", points: 100, keywords: ["titik", "full stop", "period"] },
-          { rank: 2, text: "Tanda Koma (,)", points: 80, keywords: ["koma", "comma"] },
-          { rank: 3, text: "Tanda Tanya (?)", points: 60, keywords: ["tanya", "question mark"] },
-          { rank: 4, text: "Tanda Seru (!)", points: 40, keywords: ["seru", "exclamation"] },
-          { rank: 5, text: "Tanda Petik / Hubung", points: 20, keywords: ["petik", "kutip", "hubung", "titik dua", "kurung"] }
+        chapter: "Bab 8: Geografi",
+        questions: [
+          ["Sebutkan nama benua di dunia!", ["Asia", "Afrika", "Eropa", "Amerika", "Australia"]],
+          ["Sebutkan nama samudra di dunia!", ["Pasifik", "Atlantik", "Hindia", "Arktik", "Antarktika"]],
+          ["Sebutkan pulau besar di Indonesia!", ["Sumatra", "Jawa", "Kalimantan", "Sulawesi", "Papua"]],
+          ["Sebutkan contoh kenampakan alam!", ["Gunung", "Sungai", "Danau", "Lembah", "Pantai"]],
+          ["Sebutkan alat atau teknologi untuk membantu membaca peta!", ["Kompas", "Legenda", "Skala", "Garis lintang", "Garis bujur"]],
+          ["Sebutkan contoh cuaca yang biasa kita rasakan!", ["Cerah", "Berawan", "Hujan", "Berangin", "Berkabut"]],
+          ["Sebutkan contoh sumber daya alam!", ["Air", "Tanah", "Hutan", "Minyak bumi", "Batu bara"]],
+          ["Sebutkan contoh bencana alam!", ["Gempa bumi", "Tsunami", "Letusan gunung api", "Banjir", "Tanah longsor"]],
+          ["Sebutkan contoh kegiatan ekonomi penduduk!", ["Bertani", "Nelayan", "Berdagang", "Beternak", "Membuat kerajinan"]],
+          ["Sebutkan contoh upaya menjaga lingkungan!", ["Menanam pohon", "Daur ulang", "Menghemat air", "Membersihkan sungai", "Mengurangi plastik"]]
         ]
       },
       {
-        category: "Bahasa Inggris",
-        question: "Sebutkan kelas kata utama (Parts of Speech) dalam tata bahasa Inggris!",
-        answers: [
-          { rank: 1, text: "Noun (Kata Benda)", points: 100, keywords: ["noun", "kata benda", "benda"] },
-          { rank: 2, text: "Verb (Kata Kerja)", points: 80, keywords: ["verb", "kata kerja", "kerja"] },
-          { rank: 3, text: "Adjective (Kata Sifat)", points: 60, keywords: ["adjective", "kata sifat", "sifat"] },
-          { rank: 4, text: "Adverb (Kata Keterangan)", points: 40, keywords: ["adverb", "kata keterangan", "keterangan"] },
-          { rank: 5, text: "Pronoun / Preposition", points: 20, keywords: ["pronoun", "kata ganti", "preposition", "kata depan", "conjunction"] }
+        chapter: "Bab 9: PPKn",
+        questions: [
+          ["Sebutkan sila dalam Pancasila!", ["Ketuhanan Yang Maha Esa", "Kemanusiaan yang Adil dan Beradab", "Persatuan Indonesia", "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan", "Keadilan Sosial bagi Seluruh Rakyat Indonesia"]],
+          ["Sebutkan contoh hak seorang siswa di sekolah!", ["Mendapat pelajaran", "Menggunakan perpustakaan", "Bertanya kepada guru", "Merasa aman", "Mengikuti kegiatan sekolah"]],
+          ["Sebutkan contoh kewajiban siswa di sekolah!", ["Belajar", "Menaati tata tertib", "Menghormati guru", "Menjaga kebersihan", "Menghargai teman"]],
+          ["Sebutkan contoh sikap yang menjaga persatuan!", ["Gotong royong", "Toleransi", "Menghargai perbedaan", "Musyawarah", "Berteman tanpa membeda-bedakan"]],
+          ["Sebutkan contoh keberagaman di Indonesia!", ["Suku", "Bahasa daerah", "Agama", "Tarian daerah", "Pakaian adat"]],
+          ["Sebutkan contoh aturan yang berlaku di lingkungan masyarakat!", ["Antre dengan tertib", "Menjaga ketenangan", "Membuang sampah pada tempatnya", "Menghormati tetangga", "Mematuhi rambu lalu lintas"]],
+          ["Sebutkan lembaga negara di Indonesia!", ["Presiden", "DPR", "MPR", "Mahkamah Agung", "Mahkamah Konstitusi"]],
+          ["Sebutkan contoh perilaku demokratis di sekolah!", ["Pemilihan ketua kelas", "Musyawarah kelas", "Menghargai pendapat", "Menerima hasil voting", "Berani menyampaikan usul"]],
+          ["Sebutkan identitas nasional Indonesia!", ["Bahasa Indonesia", "Bendera Merah Putih", "Lagu Indonesia Raya", "Garuda Pancasila", "Semboyan Bhinneka Tunggal Ika"]],
+          ["Sebutkan contoh sikap cinta tanah air!", ["Mengikuti upacara", "Menghargai budaya daerah", "Menjaga lingkungan", "Menggunakan produk lokal", "Belajar sejarah Indonesia"]]
         ]
       },
       {
-        category: "Penalaran Umum",
-        question: "Sebutkan istilah yang berkaitan dengan materi Peluang (Probabilitas) dan Kombinatorika!",
-        answers: [
-          { rank: 1, text: "Ruang Sampel & Titik Sampel", points: 100, keywords: ["ruang sampel", "titik sampel", "sampel", "sample space"] },
-          { rank: 2, text: "Permutasi", points: 80, keywords: ["permutasi", "permutation", "urutan"] },
-          { rank: 3, text: "Kombinasi", points: 60, keywords: ["kombinasi", "combination"] },
-          { rank: 4, text: "Faktorial (!)", points: 40, keywords: ["faktorial", "factorial"] },
-          { rank: 5, text: "Frekuensi Harapan", points: 20, keywords: ["frekuensi harapan", "harapan", "kejadian majemuk", "komplemen"] }
+        chapter: "Bab 10: Informatika",
+        questions: [
+          ["Sebutkan perangkat keras komputer!", ["Monitor", "Keyboard", "Mouse", "CPU", "Printer"]],
+          ["Sebutkan contoh perangkat lunak komputer!", ["Windows", "Linux", "Microsoft Word", "Google Chrome", "Paint"]],
+          ["Sebutkan alat yang digunakan untuk memasukkan data ke komputer!", ["Keyboard", "Mouse", "Mikrofon", "Webcam", "Scanner"]],
+          ["Sebutkan alat yang dapat menampilkan keluaran dari komputer!", ["Monitor", "Printer", "Speaker", "Proyektor", "Headphone"]],
+          ["Sebutkan contoh aplikasi untuk berkomunikasi melalui internet!", ["Email", "Pesan instan", "Panggilan video", "Forum", "Media sosial"]],
+          ["Sebutkan cara menjaga keamanan akun internet!", ["Gunakan kata sandi kuat", "Aktifkan verifikasi dua langkah", "Jangan bagikan kata sandi", "Periksa tautan", "Keluar dari perangkat umum"]],
+          ["Sebutkan contoh data pribadi yang perlu dijaga!", ["Kata sandi", "Alamat rumah", "Nomor telepon", "Nomor identitas", "Lokasi langsung"]],
+          ["Sebutkan contoh mesin pencari di internet!", ["Google", "Bing", "Yahoo", "DuckDuckGo", "Ecosia"]],
+          ["Sebutkan contoh format berkas komputer!", ["PDF", "DOCX", "XLSX", "JPG", "MP3"]],
+          ["Sebutkan langkah sederhana saat mencari informasi di internet!", ["Pilih kata kunci", "Gunakan mesin pencari", "Periksa sumber", "Bandingkan beberapa situs", "Cek tanggal informasi"]]
         ]
       }
     ];
+
+    const quizData = chapterQuestions.flatMap(({ chapter, questions }) =>
+      questions.map(([question, answerTexts]) => ({
+        category: chapter,
+        question,
+        answers: answerTexts.map((text, index) => ({
+          rank: index + 1,
+          text,
+          points: 100 - index * 20,
+          keywords: [text]
+        }))
+      }))
+    );
 
     /* =========================================================================
        2. WEB AUDIO API (SYNTHESIZED TV SHOW SOUND EFFECTS)
@@ -1267,14 +1321,22 @@
 
     function isFuzzyMatch(userInput, keywords) {
       const cleanInput = normalizeText(userInput);
-      if (!cleanInput || cleanInput.length < 2) return false;
+      if (!cleanInput) return false;
 
       for (const kw of keywords) {
         const cleanKw = normalizeText(kw);
         if (!cleanKw) continue;
 
-        // 1. Exact or substring match
-        if (cleanInput === cleanKw || cleanInput.includes(cleanKw) || (cleanInput.length >= 4 && cleanKw.includes(cleanInput))) {
+        // Jawaban pendek seperti "I", "he", dan "she" harus cocok persis.
+        if (cleanInput === cleanKw) {
+          return true;
+        }
+
+        // Hindari kata pendek cocok hanya karena menjadi bagian dari kata lain.
+        if (cleanInput.length <= 3 || cleanKw.length <= 3) continue;
+
+        // 1. Substring match untuk jawaban yang lebih panjang
+        if (cleanInput.includes(cleanKw) || (cleanInput.length >= 4 && cleanKw.includes(cleanInput))) {
           return true;
         }
 
@@ -1308,12 +1370,18 @@
       const q = quizData[state.currentQuestionIndex];
       state.revealedRanks.clear();
 
-      el.subjectIndicator.textContent = `Kategori: ${q.category}`;
+      el.subjectIndicator.value = q.category;
       el.questionIndicator.textContent = `Soal ${state.currentQuestionIndex + 1} dari ${quizData.length}`;
       el.questionText.textContent = q.question;
 
       el.surveyBoard.innerHTML = "";
-      q.answers.forEach((ans) => {
+      const answersToDisplay = [...q.answers];
+      for (let i = answersToDisplay.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        [answersToDisplay[i], answersToDisplay[randomIndex]] = [answersToDisplay[randomIndex], answersToDisplay[i]];
+      }
+
+      answersToDisplay.forEach((ans) => {
         const card = document.createElement("div");
         card.className = "survey-card";
         card.id = `surveyCard-${ans.rank}`;
@@ -1639,7 +1707,6 @@
       }
     }
 
-    
     /* =========================================================================
        8. EVENT LISTENERS
        ========================================================================= */
@@ -1663,8 +1730,29 @@
     document.getElementById("btnNextQuestion").addEventListener("click", handleNextQuestion);
     document.getElementById("btnResetGame").addEventListener("click", handleResetGame);
     document.getElementById("btnPlayAgain").addEventListener("click", handleResetGame);
+    el.subjectIndicator.addEventListener("change", () => {
+      const selectedCategory = el.subjectIndicator.value;
+      const firstQuestionIndex = quizData.findIndex((q) => q.category === selectedCategory);
+      if (firstQuestionIndex < 0) return;
+
+      state.currentQuestionIndex = firstQuestionIndex;
+      state.strikes[1] = 0;
+      state.strikes[2] = 0;
+      state.gameOver = false;
+      stopFireworks();
+      el.victoryModal.classList.remove("show");
+      el.answerInput.value = "";
+      renderQuestion();
+      setStatus(`Kategori diganti ke ${selectedCategory}. Tanda ❌ di-reset.`, "#00e5ff");
+    });
 
     // Initialize first round
+    [...new Set(quizData.map((q) => q.category))].forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      el.subjectIndicator.appendChild(option);
+    });
     renderQuestion();
   </script>
 </body>
